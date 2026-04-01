@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAPA Q1 — Brunno Falcão</title>
+<meta name="description" content="Seu mapa operacional do primeiro trimestre. Material de mentoria entregue pra quem acompanha de perto.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D0D0B;
+    --bg-card: #161614;
+    --bg-card-alt: #1C1C19;
+    --gold: #C4A962;
+    --gold-soft: #D4BD82;
+    --gold-dim: rgba(196,169,98,0.15);
+    --white: #F5F2EB;
+    --white-soft: #BDB8AD;
+    --white-dim: #7A7670;
+    --accent: #C4A962;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 80px 0 60px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+    padding: 8px 20px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 8vw, 72px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--white-soft);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-sub strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* ===== ENTREGA SECTION ===== */
+  .section {
+    padding: 60px 0;
+  }
+
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 24px;
+    color: var(--white);
+  }
+
+  .section-title span {
+    color: var(--gold);
+  }
+
+  /* ===== ENTREGA CARDS ===== */
+  .entrega-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 40px 0;
+  }
+
+  .entrega-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(196,169,98,0.1);
+    border-radius: 12px;
+    padding: 32px;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .entrega-card:hover {
+    border-color: rgba(196,169,98,0.3);
+    transform: translateY(-2px);
+  }
+
+  .entrega-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .entrega-card h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+
+  .entrega-card p {
+    font-size: 15px;
+    color: var(--white-soft);
+    line-height: 1.6;
+  }
+
+  /* ===== CTA BUTTON ===== */
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--bg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 36px;
+    border-radius: 6px;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+  }
+
+  .cta-btn:hover {
+    background: var(--gold-soft);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 30px rgba(196,169,98,0.2);
+  }
+
+  .cta-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .cta-secondary {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+
+  .cta-secondary:hover {
+    background: var(--gold-dim);
+    color: var(--gold-soft);
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(196,169,98,0.2), transparent);
+    margin: 20px 0;
+  }
+
+  /* ===== PASSO SECTIONS ===== */
+  .passo {
+    padding: 48px 0;
+    border-bottom: 1px solid rgba(196,169,98,0.08);
+  }
+
+  .passo:last-of-type {
+    border-bottom: none;
+  }
+
+  .passo-number {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .passo h2 {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: var(--white);
+  }
+
+  .passo p {
+    color: var(--white-soft);
+    margin-bottom: 16px;
+  }
+
+  .passo p strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* ===== PROMPT BOX ===== */
+  .prompt-box {
+    background: var(--bg-card-alt);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 24px 28px;
+    margin: 24px 0;
+    position: relative;
+  }
+
+  .prompt-box p {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--white);
+    line-height: 1.7;
+    margin-bottom: 0;
+    font-style: italic;
+  }
+
+  .prompt-box .copy-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-style: normal;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(196,169,98,0.2);
+    color: var(--gold);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .copy-btn:hover {
+    background: var(--gold);
+    color: var(--bg);
+  }
+
+  .copy-btn.copied {
+    background: var(--gold);
+    color: var(--bg);
+  }
+
+  /* ===== RESULT LIST ===== */
+  .result-list {
+    list-style: none;
+    margin: 24px 0;
+  }
+
+  .result-list li {
+    padding: 12px 0;
+    padding-left: 28px;
+    position: relative;
+    color: var(--white-soft);
+    font-size: 16px;
+  }
+
+  .result-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .result-list li strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* ===== HIGHLIGHT BOX ===== */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(196,169,98,0.08), rgba(196,169,98,0.03));
+    border: 1px solid rgba(196,169,98,0.15);
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin: 40px 0;
+  }
+
+  .highlight-box h3 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .highlight-box p {
+    color: var(--white-soft);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .highlight-box p strong {
+    color: var(--white);
+  }
+
+  /* ===== TRANSFORMATION ===== */
+  .transform-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: center;
+    margin: 32px 0;
+  }
+
+  .transform-col {
+    padding: 24px;
+    border-radius: 10px;
+  }
+
+  .transform-from {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .transform-to {
+    background: rgba(196,169,98,0.06);
+    border: 1px solid rgba(196,169,98,0.15);
+  }
+
+  .transform-col h4 {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .transform-from h4 { color: var(--white-dim); }
+  .transform-to h4 { color: var(--gold); }
+
+  .transform-col ul {
+    list-style: none;
+  }
+
+  .transform-col ul li {
+    font-size: 15px;
+    padding: 6px 0;
+    color: var(--white-soft);
+  }
+
+  .transform-arrow {
+    font-size: 24px;
+    color: var(--gold);
+    opacity: 0.6;
+  }
+
+  /* ===== ALERTA ===== */
+  .alerta {
+    background: var(--bg-card);
+    border: 1px solid rgba(196,169,98,0.12);
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin: 40px 0;
+    text-align: center;
+  }
+
+  .alerta h3 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .alerta p {
+    color: var(--white-soft);
+    font-size: 16px;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .alerta p strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    padding: 60px 0 40px;
+    text-align: center;
+    border-top: 1px solid rgba(196,169,98,0.08);
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .footer-handle {
+    font-size: 14px;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .footer-handle:hover {
+    color: var(--gold-soft);
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--white-dim);
+    margin-top: 24px;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .hero { padding: 60px 0 48px; }
+    .section { padding: 48px 0; }
+    .entrega-card { padding: 24px; }
+    .prompt-box { padding: 20px; }
+    .highlight-box { padding: 28px 24px; }
+    .transform-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .transform-arrow {
+      transform: rotate(90deg);
+      text-align: center;
+      display: block;
+    }
+    .cta-btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">Material exclusivo — Seguidores</div>
+    <h1>MAPA <span>Q1</span></h1>
+    <p class="hero-sub">Esse material tem valor de produto digital.<br>É o tipo de coisa que geralmente monto numa <strong>sessão de mentoria</strong>.</p>
+  </div>
+</section>
+
+<!-- ENTREGAS -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">O que você recebe</div>
+    <h2 class="section-title">3 entregas do <span>bastidor</span></h2>
+    <p style="color: var(--white-soft); max-width: 540px;">Tudo que usei de verdade no primeiro trimestre de 2026 — organizado pra você adaptar pro seu contexto.</p>
+
+    <div class="entrega-grid">
+
+      <!-- Card 1 — Calendário -->
+      <div class="entrega-card fade-in">
+        <div class="entrega-icon">📅</div>
+        <h3>Meu calendário real do Q1</h3>
+        <p>Como integro vida pessoal, espiritual e profissional sem separar em "momentos do calendário" — transformando em rotina.</p>
+        <a href="https://calendariobf.netlify.app/" target="_blank" rel="noopener" class="cta-btn" style="margin-top: 24px;">
+          Acessar calendário
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        </a>
+      </div>
+
+      <!-- Card 2 — Prompt GPT -->
+      <div class="entrega-card fade-in">
+        <div class="entrega-icon">🤖</div>
+        <h3>O prompt do trimestre</h3>
+        <p>O prompt exato que rodei no ChatGPT pra compilar tudo que produzi em 3 meses e transformar volume em direção.</p>
+      </div>
+
+      <!-- Card 3 — Modelo Manus -->
+      <div class="entrega-card fade-in">
+        <div class="entrega-icon">🧠</div>
+        <h3>Modelo: conteúdo → produto</h3>
+        <p>O modelo que usei no Manus pra transformar minha produção de conteúdo em um curso digital estruturado.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- PASSO 1 -->
+<section class="section">
+  <div class="container">
+    <div class="passo fade-in">
+      <div class="passo-number">Passo 1 — Clareza</div>
+      <h2>Transforme volume em direção</h2>
+      <p>Copie e cole esse prompt no ChatGPT. Ele vai pegar tudo que você produziu e traduzir em uma mensagem clara sobre o que você está construindo de verdade.</p>
+
+      <div class="prompt-box">
+        <span class="copy-label">Prompt — Cole no ChatGPT</span>
+        <button class="copy-btn" onclick="copyPrompt(this, 'prompt1')">Copiar</button>
+        <p id="prompt1">Se você pudesse resumir tudo que produzi de conteúdo de janeiro a março de 2026 em uma única mensagem para eu compartilhar com quem me segue, qual seria essa mensagem e qual seria a contextualização?</p>
+      </div>
+
+      <p>Você sai de <strong>"produzi muito"</strong> para <strong>"isso é o que eu realmente estou construindo"</strong>.</p>
+    </div>
+
+    <!-- PASSO 2 -->
+    <div class="passo fade-in">
+      <div class="passo-number">Passo 2 — Transformação</div>
+      <h2>Conteúdo vira produto</h2>
+      <p>Pegue o resultado do Passo 1 + tudo que você já produziu (aulas, ideias, slides, anotações) e cole no <strong>Manus</strong>.</p>
+      <p>Use o prompt abaixo:</p>
+
+      <div class="prompt-box">
+        <span class="copy-label">Prompt — Cole no Manus</span>
+        <button class="copy-btn" onclick="copyPrompt(this, 'prompt2')">Copiar</button>
+        <p id="prompt2">Você é um estrategista de produtos digitais. Vou te enviar o resumo de tudo que produzi de conteúdo nos últimos 3 meses (aulas, palestras, mentorias, posts, bastidores, ideias e anotações). Com base nesse material, quero que você: 1) Identifique os temas centrais e os padrões que se repetem na minha produção. 2) Estruture um curso digital completo a partir desse conteúdo — com nome sugerido, promessa de transformação, módulos, aulas com títulos e descrições, e sequência lógica de aprendizado. 3) Indique quais conteúdos já existentes podem ser reaproveitados como aulas ou materiais de apoio. 4) Aponte o que ainda precisa ser criado do zero para completar o produto. 5) Sugira formato de entrega (gravado, ao vivo, híbrido), público-alvo ideal e faixa de preço compatível com o posicionamento. Aqui está minha produção do trimestre: [COLE AQUI O RESULTADO DO PASSO 1 + SEUS CONTEÚDOS]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- O QUE VAI ACONTECER -->
+<section class="section">
+  <div class="container fade-in">
+    <div class="section-label">Resultado</div>
+    <h2 class="section-title">O que vai <span>acontecer</span></h2>
+
+    <div class="transform-grid">
+      <div class="transform-col transform-from">
+        <h4>Você sai de</h4>
+        <ul>
+          <li>Conteúdo solto</li>
+          <li>Ideias desconectadas</li>
+          <li>Esforço sem sistema</li>
+        </ul>
+      </div>
+      <div class="transform-arrow">→</div>
+      <div class="transform-col transform-to">
+        <h4>Você chega em</h4>
+        <ul>
+          <li>Um curso estruturado</li>
+          <li>Um método claro</li>
+          <li>Um produto pronto pra vender</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ERRO -->
+<section class="section" style="padding-top: 20px;">
+  <div class="container">
+    <div class="highlight-box fade-in">
+      <h3>O erro que 90% comete</h3>
+      <p>A maioria continua criando conteúdo novo… quando, na verdade, <strong>já tem um produto pronto — só não organizou</strong>.</p>
+      <p style="margin-top: 16px;">Isso aqui não é sobre criar mais. É sobre <strong>estruturar melhor</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="section" style="padding-top: 0;">
+  <div class="container fade-in">
+    <div class="section-label">Se você fizer isso certo</div>
+    <ul class="result-list">
+      <li>Ganha <strong>clareza de posicionamento</strong></li>
+      <li>Cria produto <strong>sem começar do zero</strong></li>
+      <li>Transforma conteúdo em <strong>ativo</strong></li>
+    </ul>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- ALERTA FINAL -->
+<section class="section">
+  <div class="container">
+    <div class="alerta fade-in">
+      <h3>O próximo trimestre já começou</h3>
+      <p>Você pode criar um produto do zero com tudo que produziu no primeiro trimestre. O método está aqui. <strong>A execução é sua.</strong></p>
+      <p style="margin-top: 20px;">Acompanha meu trabalho de perto — nos próximos 3 meses vem mais.</p>
+      <a href="https://instagram.com/brunnofalcao" target="_blank" rel="noopener" class="cta-btn cta-secondary" style="margin-top: 28px;">
+        @brunnofalcao
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-name">Brunno Falcão</div>
+    <a href="https://instagram.com/brunnofalcao" target="_blank" rel="noopener" class="footer-handle">@brunnofalcao</a>
+    <p class="footer-copy">Material exclusivo — Retrospectiva Q1 2026</p>
+  </div>
+</footer>
+
+<script>
+  // Copy prompt functionality
+  function copyPrompt(btn, id) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copiar';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
